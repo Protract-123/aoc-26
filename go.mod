@@ -1,4 +1,4 @@
-module AoC-26
+module aoc-26
 
 go 1.27
 

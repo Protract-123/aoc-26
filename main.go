@@ -1,8 +1,8 @@
 package main
 
 import (
-	"AoC-26/days/one"
-	"AoC-26/output"
+	"aoc-26/days/one"
+	"aoc-26/output"
 	"fmt"
 	"strconv"
 

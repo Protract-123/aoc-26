@@ -1,7 +1,7 @@
 package one
 
 import (
-	"AoC-26/output"
+	"aoc-26/output"
 	"cmp"
 	_ "embed"
 	"maps"
