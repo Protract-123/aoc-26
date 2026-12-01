@@ -1,19 +1,21 @@
-package day_one
+package one
 
 import (
+	"AoC-26/output"
 	"cmp"
 	_ "embed"
-	"fmt"
 	"maps"
 	"slices"
 	"strconv"
 	"strings"
+
+	"charm.land/lipgloss/v2"
 )
 
-//go:embed input.txt
+//go:embed input
 var input string
 
-func GetResult(sortFunc func(int, int) int) {
+func getResult(sortFunc func(int, int) int) int {
 	numbers := strings.Split(input, "\n")
 
 	counts := make(map[string]int, len(numbers))
@@ -25,8 +27,6 @@ func GetResult(sortFunc func(int, int) int) {
 		return sortFunc(counts[a], counts[b])
 	})
 
-	fmt.Printf("numbers are: %v\n", sortedNumbers[0:3])
-
 	product := 1
 	for _, number := range sortedNumbers[0:3] {
 		num, err := strconv.Atoi(strings.TrimSpace(number))
@@ -37,17 +37,19 @@ func GetResult(sortFunc func(int, int) int) {
 		product *= num
 	}
 
-	fmt.Printf("product is: %d\n", product)
+	return product
 }
 
-func Part1() {
-	GetResult(func(a int, b int) int {
+func Run() {
+	productOne := getResult(func(a int, b int) int {
 		return cmp.Compare(b, a)
 	})
-}
 
-func Part2() {
-	GetResult(func(a int, b int) int {
+	lipgloss.Println(output.Label.Render("part 1 result is:"), output.Answer.Render(strconv.Itoa(productOne)))
+
+	productTwo := getResult(func(a int, b int) int {
 		return cmp.Compare(a, b)
 	})
+
+	lipgloss.Println(output.Label.Render("part 2 result is:"), output.Answer.Render(strconv.Itoa(productTwo)))
 }
