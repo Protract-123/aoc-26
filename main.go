@@ -2,6 +2,7 @@ package main
 
 import (
 	"aoc-26/days/one"
+	"aoc-26/days/two"
 	"aoc-26/output"
 	"fmt"
 	"strconv"
@@ -18,7 +19,7 @@ func main() {
 	options := make([]huh.Option[int], 0, DAYS)
 	for i := 1; i < 10; i++ {
 		key := "Day " + strconv.Itoa(i)
-		options = append(options, huh.NewOption[int](key, i))
+		options = append(options, huh.NewOption(key, i))
 	}
 
 	err := huh.NewSelect[int]().
@@ -38,6 +39,8 @@ func main() {
 	switch day {
 	case 1:
 		one.Run()
+	case 2:
+		two.Run()
 	default:
 		lipgloss.Println(output.Error.Render("day has not been implemented yet"))
 	}
